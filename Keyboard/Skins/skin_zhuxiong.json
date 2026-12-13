@@ -1,0 +1,27 @@
+{
+  "id": "zhuxiong",
+  "name": "竹熊",
+  "placeholder": false,
+  "light": {
+    "keyboardBg": "skin_zhuxiong_keyboardBg_light.png",
+    "candBarBg": "skin_zhuxiong_candBarBg_light.png",
+    "spaceKey": "skin_zhuxiong_spaceKey_light.png",
+    "returnKey": "skin_zhuxiong_returnKey_light.png",
+    "letterTile": "skin_zhuxiong_letterTile_light.png",
+    "funcTile": "skin_zhuxiong_funcTile_light.png",
+    "pressedKey": "skin_zhuxiong_pressedKey_light.png",
+    "pressed": "#D2E3C9",
+    "keyText": "#2E302D"
+  },
+  "dark": {
+    "keyboardBg": "skin_zhuxiong_keyboardBg_dark.png",
+    "candBarBg": "skin_zhuxiong_candBarBg_dark.png",
+    "spaceKey": "skin_zhuxiong_spaceKey_dark.png",
+    "returnKey": "skin_zhuxiong_returnKey_dark.png",
+    "letterTile": "skin_zhuxiong_letterTile_dark.png",
+    "funcTile": "skin_zhuxiong_funcTile_dark.png",
+    "pressedKey": "skin_zhuxiong_pressedKey_dark.png",
+    "pressed": "#3D5C49",
+    "keyText": "#F0F4F0"
+  }
+}

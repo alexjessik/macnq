@@ -1,0 +1,311 @@
+{
+  "schemaVersion": "1.1",
+  "description": "四套 iOS 中文输入法键盘主题色值。columnLetterColors 按 QWERTY 从左至右 10 列排列；所有字母色按对应 letterKeyBackground 计算，目标对比度至少 4.5:1。颜色为设计令牌建议值，最终需在真实键帽材质、透明度和屏幕环境下复测。",
+  "themes": {
+    "彩虹": {
+      "dark": {
+        "keyboardBackground": "#11131D",
+        "letterKeyBackground": "#202231",
+        "functionKeyBackground": "#292B38",
+        "pressedStateBackground": "#3A3D50",
+        "columnLetterColors": [
+          "#FF777F",
+          "#FF9A63",
+          "#FFC15F",
+          "#C9E875",
+          "#65DFA7",
+          "#55DDE0",
+          "#65BDF8",
+          "#789BFF",
+          "#A18BFF",
+          "#C18AFF"
+        ],
+        "numberColor": "#AEB4C8",
+        "functionIconColor": "#D7DAE5",
+        "returnKeyBackground": "#7C5CFA",
+        "returnIconColor": "#FFFFFF",
+        "candidateBarBackground": "#202231",
+        "candidateTextColor": "#F4F5FA",
+        "candidateSelectedHighlight": "#3A3D50",
+        "codeTextColor": "#D7DAE5",
+        "popupBackground": "#292B3B",
+        "selectedColor": "#7C5CFA",
+        "fullWidthLabelColor": "#FFFFFF",
+        "halfWidthLabelColor": "#D7DAE5",
+        "glow": {
+          "color": "#00000000",
+          "radiusPx": 0
+        }
+      },
+      "light": {
+        "keyboardBackground": "#E4E2EA",
+        "letterKeyBackground": "#FFFFFF",
+        "functionKeyBackground": "#CFCCD8",
+        "pressedStateBackground": "#BDB9C8",
+        "columnLetterColors": [
+          "#B4233B",
+          "#B94B1C",
+          "#946000",
+          "#477A16",
+          "#087A4B",
+          "#087B80",
+          "#145FA8",
+          "#304FAF",
+          "#6243B5",
+          "#8138A8"
+        ],
+        "numberColor": "#626779",
+        "functionIconColor": "#343847",
+        "returnKeyBackground": "#6243B5",
+        "returnIconColor": "#FFFFFF",
+        "candidateBarBackground": "#FBFAFD",
+        "candidateTextColor": "#242633",
+        "candidateSelectedHighlight": "#E3E8F4",
+        "codeTextColor": "#343847",
+        "popupBackground": "#FFFFFF",
+        "selectedColor": "#E6DEFF",
+        "fullWidthLabelColor": "#6243B5",
+        "halfWidthLabelColor": "#555B6C",
+        "glow": {
+          "color": "#00000000",
+          "radiusPx": 0
+        }
+      }
+    },
+    "霓虹": {
+      "dark": {
+        "keyboardBackground": "#050D18",
+        "letterKeyBackground": "#09232B",
+        "functionKeyBackground": "#172631",
+        "pressedStateBackground": "#16434D",
+        "columnLetterColors": [
+          "#59F3FF",
+          "#59F3FF",
+          "#59F3FF",
+          "#59F3FF",
+          "#59F3FF",
+          "#59F3FF",
+          "#59F3FF",
+          "#59F3FF",
+          "#59F3FF",
+          "#59F3FF"
+        ],
+        "numberColor": "#36C9D5",
+        "functionIconColor": "#D7E8EE",
+        "returnKeyBackground": "#14B8C6",
+        "returnIconColor": "#04202A",
+        "candidateBarBackground": "#101D2B",
+        "candidateTextColor": "#F2FAFC",
+        "candidateSelectedHighlight": "#1B3444",
+        "codeTextColor": "#D7E8EE",
+        "popupBackground": "#102B37",
+        "selectedColor": "#126B79",
+        "fullWidthLabelColor": "#8DF8FF",
+        "halfWidthLabelColor": "#D7E8EE",
+        "glow": {
+          "color": "#45EFFF",
+          "radiusPx": 5
+        }
+      },
+      "light": {
+        "keyboardBackground": "#E3E8ED",
+        "letterKeyBackground": "#FFFFFF",
+        "functionKeyBackground": "#CFD7DE",
+        "pressedStateBackground": "#BFC9D2",
+        "columnLetterColors": [
+          "#006B73",
+          "#006B73",
+          "#006B73",
+          "#006B73",
+          "#006B73",
+          "#006B73",
+          "#006B73",
+          "#006B73",
+          "#006B73",
+          "#006B73"
+        ],
+        "numberColor": "#287C84",
+        "functionIconColor": "#344B55",
+        "returnKeyBackground": "#006B73",
+        "returnIconColor": "#FFFFFF",
+        "candidateBarBackground": "#F7F9FB",
+        "candidateTextColor": "#202B32",
+        "candidateSelectedHighlight": "#E1E8EE",
+        "codeTextColor": "#344B55",
+        "popupBackground": "#F8FEFF",
+        "selectedColor": "#C8F0F3",
+        "fullWidthLabelColor": "#006B73",
+        "halfWidthLabelColor": "#435C65",
+        "glow": {
+          "color": "#00000000",
+          "radiusPx": 0
+        }
+      }
+    },
+    "马卡龙": {
+      "dark": {
+        "keyboardBackground": "#202331",
+        "letterKeyBackground": "#343746",
+        "functionKeyBackground": "#414454",
+        "pressedStateBackground": "#55596C",
+        "columnLetterColors": [
+          "#FF9FB0",
+          "#FFB08A",
+          "#FFD37A",
+          "#C8E88A",
+          "#8FE3B8",
+          "#86DDE6",
+          "#8CC4FF",
+          "#A3AEFF",
+          "#BFA3FF",
+          "#E0A3F2"
+        ],
+        "numberColor": "#D5D8E3",
+        "functionIconColor": "#E8EAF1",
+        "returnKeyBackground": "#E68AA8",
+        "returnIconColor": "#2A1620",
+        "candidateBarBackground": "#303342",
+        "candidateTextColor": "#F8F8FB",
+        "candidateSelectedHighlight": "#4A4E60",
+        "codeTextColor": "#E8EAF1",
+        "popupBackground": "#3C4052",
+        "selectedColor": "#667FAF",
+        "fullWidthLabelColor": "#FFFFFF",
+        "halfWidthLabelColor": "#E8EAF1",
+        "glow": {
+          "color": "#00000000",
+          "radiusPx": 0
+        }
+      },
+      "light": {
+        "keyboardBackground": "#F0EAE6",
+        "letterKeyBackground": "#FFFFFF",
+        "functionKeyBackground": "#DDD4CF",
+        "pressedStateBackground": "#CCC1BB",
+        "columnLetterColors": [
+          "#A52C52",
+          "#A9472A",
+          "#8A5A00",
+          "#4D741E",
+          "#176B48",
+          "#146E70",
+          "#245B9A",
+          "#414F9B",
+          "#65499D",
+          "#7C459A"
+        ],
+        "numberColor": "#777181",
+        "functionIconColor": "#454351",
+        "returnKeyBackground": "#C2577A",
+        "returnIconColor": "#FFFFFF",
+        "candidateBarBackground": "#FFFFFF",
+        "candidateTextColor": "#292735",
+        "candidateSelectedHighlight": "#F0EAF5",
+        "codeTextColor": "#454351",
+        "popupBackground": "#FFFFFF",
+        "selectedColor": "#E7E0F2",
+        "fullWidthLabelColor": "#594A83",
+        "halfWidthLabelColor": "#5D5968",
+        "glow": {
+          "color": "#00000000",
+          "radiusPx": 0
+        }
+      }
+    },
+    "极光幻彩": {
+      "dark": {
+        "keyboardBackground": "#081326",
+        "letterKeyBackground": "#17243A",
+        "functionKeyBackground": "#26334A",
+        "pressedStateBackground": "#394963",
+        "columnLetterColors": [
+          "#FFC1A7",
+          "#FFD39B",
+          "#FFE3A0",
+          "#D7E8A8",
+          "#8FE2C5",
+          "#76DDEB",
+          "#83C9FF",
+          "#9AB8FF",
+          "#B3A0FF",
+          "#D1A0FF"
+        ],
+        "numberColor": "#D4DDF0",
+        "functionIconColor": "#E8EDFA",
+        "returnKeyBackground": "#8055E8",
+        "returnIconColor": "#FFFFFF",
+        "candidateBarBackground": "#18243A",
+        "candidateTextColor": "#F6F7FC",
+        "candidateSelectedHighlight": "#35435F",
+        "codeTextColor": "#E8EDFA",
+        "popupBackground": "#263550",
+        "selectedColor": "#8055E8",
+        "fullWidthLabelColor": "#FFFFFF",
+        "halfWidthLabelColor": "#E8EDFA",
+        "glow": {
+          "color": "#69CFFF",
+          "radiusPx": 4
+        }
+      },
+      "light": {
+        "keyboardBackground": "#E3E7F1",
+        "letterKeyBackground": "#FFFFFF",
+        "functionKeyBackground": "#CBD1DF",
+        "pressedStateBackground": "#B9C0D1",
+        "columnLetterColors": [
+          "#A7472F",
+          "#98530F",
+          "#806000",
+          "#4D741B",
+          "#08734E",
+          "#08717D",
+          "#175E9C",
+          "#3E56A5",
+          "#654AA8",
+          "#7B3FA0"
+        ],
+        "numberColor": "#656F89",
+        "functionIconColor": "#374158",
+        "returnKeyBackground": "#8055E8",
+        "returnIconColor": "#FFFFFF",
+        "candidateBarBackground": "#FFFFFF",
+        "candidateTextColor": "#242B3B",
+        "candidateSelectedHighlight": "#E7EAF7",
+        "codeTextColor": "#374158",
+        "popupBackground": "#FFFFFF",
+        "selectedColor": "#E9E1FF",
+        "fullWidthLabelColor": "#6248B2",
+        "halfWidthLabelColor": "#505A70",
+        "glow": {
+          "color": "#00000000",
+          "radiusPx": 0
+        }
+      }
+    }
+  },
+  "t9KeyColumnMap": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+  ],
+  "t9Layout": {
+    "keyGroups": [
+      "ABC",
+      "DEF",
+      "GHI",
+      "JKL",
+      "MNO",
+      "PQRS",
+      "TUV",
+      "WXYZ"
+    ],
+    "sourceColumnIndexing": "1-based; each T9 letter key uses the corresponding full-keyboard columnLetterColors entry",
+    "functionalKeys": "Neutral colors reused from the same theme; return key uses that theme's accent color",
+    "independentT9Palette": false
+  }
+}
