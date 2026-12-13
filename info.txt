@@ -1,0 +1,5 @@
+device iPhone 16 Pro Max
+runtime iOS 26.2
+bundle com.nianqing.nqpy
+keyboard com.nianqing.nqpy.keyboard
+shots 4
