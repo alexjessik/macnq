@@ -1,0 +1,94 @@
+name: theme-check
+# 2026-12-13 彩色主題「彩虹」「極光幻彩」：推送 theme-color / theme-pinyin / theme-wubi / theme-cangjie 分支自動跑，也可手動跑。
+# 不用任何 Secrets、不簽名、不上傳 App Store / TestFlight；截圖只作爲 artifact 上傳（theme-shots）。
+# 1) Linux：彩色主題單元測試（色值 = 設計稿 JSON、對比度 ≥ 4.5）+ 共用的純 Foundation 測試 + 工程文件同步
+# 2) macOS：真機 Release 無簽名編譯（同 nqpy-compile / check.yml 的做法）
+# 3) macOS：模擬器 Debug 版截圖（tools/shots/shot_theme.py）：彩虹 / 極光幻彩 × 淺 / 深，26 鍵，共 4 張（打「人弓火」）
+# Mac 機型：倉庫變量 THEME_MAC_RUNNER（不是 secret）可改，默認 macos-15；Xcode 取鏡像裏最新的正式版。
+on:
+  push:
+    branches: [theme-color, theme-pinyin, theme-wubi, theme-cangjie]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: theme-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift unit tests（只用 Foundation）
+        run: |
+          swiftc --version
+          swiftc -O Keyboard/ColorThemes.swift tools/test/colorthemes/main.swift -o /tmp/colorthemes && /tmp/colorthemes tools/test/colorthemes/theme_colors_v1.1.json
+          swiftc -O Keyboard/PopupBadge.swift tools/test/popupbadge/main.swift -o /tmp/popupbadge && /tmp/popupbadge
+      - name: 工程文件 in sync（tools/gen_pbxproj.py）
+        run: |
+          python3 tools/gen_pbxproj.py
+          git diff --exit-code -- Nqwb.xcodeproj || { echo "Nqwb.xcodeproj 和 tools/gen_pbxproj.py 不一致"; exit 1; }
+  compile:
+    needs: tests
+    runs-on: ${{ vars.THEME_MAC_RUNNER || 'macos-15' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode（鏡像裏最新的正式版）
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+      - name: Release iphoneos（無簽名）
+        run: |
+          set -o pipefail
+          xcodebuild -project Nqwb.xcodeproj -target Nqwb -configuration Release -sdk iphoneos SYMROOT="$PWD/build-rel" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build-rel.log 2>&1 \
+            || { grep -E -A3 "(error|fatal error):|Undefined symbol|referenced from|^ld: |duplicate symbol" build-rel.log | head -200; exit 1; }
+          if grep -E "(only available in|introduced in) iOS (1[6-9]|2[0-9])" build-rel.log; then echo "用了 iOS 16+ 的 API 沒有 #available"; exit 1; fi
+          grep -E "warning:.*(Theme|ColorThemes|KeyboardView|T9View|CandidateBar|Panels|SettingsTabs|ContentView)\.swift" build-rel.log | sort -u | head -40 || true
+          echo "compile OK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theme-compile-log
+          path: build-rel.log
+  shots:
+    needs: tests
+    permissions:
+      contents: write
+    runs-on: ${{ vars.THEME_MAC_RUNNER || 'macos-15' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode（鏡像裏最新的正式版）
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+          xcrun simctl list runtimes
+      - name: Build Debug for simulator（臨時簽名 "-"，不用證書）
+        run: |
+          set -o pipefail
+          xcodebuild -project Nqwb.xcodeproj -scheme Nqwb -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build > /tmp/b.log 2>&1 \
+            || { grep -E -A3 "error:" /tmp/b.log | head -80; exit 1; }
+          tail -3 /tmp/b.log
+      - name: Screenshots
+        run: python3 tools/shots/shot_theme.py --skins --layouts 26 --type 人弓火
+      - name: iPad store skin set（商店 iPad 合成图用）
+        run: python3 tools/shots/shot_theme.py --device "iPad Pro 13-inch" --skins-only --out shots-theme/ipad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theme-shots
+          path: shots-theme
+      - name: Push screenshots to branch shots-${{ github.ref_name }}
+        if: always()
+        run: |
+          set -e
+          mkdir /tmp/sb && cp -a shots-theme/. /tmp/sb/ && cd /tmp/sb
+          git init -q -b s && git add -A
+          git -c user.name=nianqingnet -c user.email=nianqingnet@users.noreply.github.com commit -q -m "screenshots ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/shots-${{ github.ref_name }}
