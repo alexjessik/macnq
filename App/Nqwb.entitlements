@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- build-48（上架预审）：只含 App Group（主程序与键盘共用设置、导入词库）。Xcode 签名时把 $(NQ_BUNDLE_ID) 换成
+	     当前 Bundle ID（TrollStore 版 com.nianqing.nqwb86，App Store 版 com.nianqing.nqwb），与代码里的
+	     PunctKeyStore.groupID（"group." + 主程序 Bundle ID）一致。不含钥匙串共享权限（不用钥匙串）。
+	     TrollStore 版的假签名仍用 sign/*.entitlements（ldid）。 -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.$(NQ_BUNDLE_ID)</string>
+	</array>
+</dict>
+</plist>

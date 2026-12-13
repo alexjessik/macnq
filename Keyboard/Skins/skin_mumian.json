@@ -1,0 +1,25 @@
+{
+  "id": "mumian",
+  "name": "木棉",
+  "placeholder": false,
+  "light": {
+    "keyboardColor": "#FCE7CB",
+    "candBarBg": "skin_mumian_candBarBg_light.png",
+    "spaceKey": "skin_mumian_spaceKey_light.png",
+    "returnKey": "skin_mumian_returnKey_light.png",
+    "letterTile": "skin_mumian_letterTile_light.png",
+    "funcTile": "skin_mumian_funcTile_light.png",
+    "pressed": "#F2B9A0",
+    "keyText": "#3B1F14"
+  },
+  "dark": {
+    "keyboardColor": "#4F3A2B",
+    "candBarBg": "skin_mumian_candBarBg_dark.png",
+    "spaceKey": "skin_mumian_spaceKey_dark.png",
+    "returnKey": "skin_mumian_returnKey_dark.png",
+    "letterTile": "skin_mumian_letterTile_dark.png",
+    "funcTile": "skin_mumian_funcTile_dark.png",
+    "pressed": "#863A24",
+    "keyText": "#F4EDE1"
+  }
+}

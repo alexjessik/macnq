@@ -1,0 +1,6 @@
+build/
+*.ipa
+*.tipa
+Payload/
+__pycache__/
+*.pyc
